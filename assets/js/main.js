@@ -162,11 +162,19 @@
   /* Hộp chi tiết của sáu việc */
   $$('.mo-viec').forEach(b => b.addEventListener('click', () => {
     const d = document.getElementById(b.getAttribute('aria-controls'));
-    if (d && d.showModal) { d.showModal(); $('.hv-than', d).scrollTop = 0; }
+    if (!d || !d.showModal) return;
+    d.showModal();
+    $('h2', d).focus({ preventScroll: true });
+    $('.hv-than', d).scrollTop = 0;
   }));
   $$('.hv').forEach(d => d.addEventListener('click', e => {
     if (e.target === d || e.target.closest('.dong,a[href^="#"]')) d.close();
   }));
+  /* Vuốt ngoài phần cuộn của hộp thì trang phía sau đứng yên */
+  $$('.hv').forEach(d => d.addEventListener('touchmove', e => {
+    const t = $('.hv-than', d);
+    if (e.touches.length === 1 && !(t.contains(e.target) && t.scrollHeight > t.clientHeight)) e.preventDefault();
+  }, { passive: false }));
 
   /* Hai bong bóng chat */
   const boxes = [[$('.b-lienhe'), $('#hop-lienhe')], [$('.b-gopy'), $('#hop-gopy')]];

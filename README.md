@@ -23,6 +23,8 @@ Trang giới thiệu cá nhân, HTML/CSS/JS thuần, không cần cài đặt ha
 
 **Hộp chi tiết của sáu việc:** mỗi việc là một khối `<dialog class="hv" id="viec-1">` ở gần cuối `index.html`. Thêm một việc đã làm bằng cách chép một dòng `<li>` trong `<ul class="hv-ds">`.
 
+**Mỗi lần sửa CSS hoặc JS:** đổi số `?v=2.6` ở bốn dòng nạp file trong `index.html` cho khớp phiên bản mới, để điện thoại không giữ bản cũ.
+
 **Phần Hỏi nhanh:** chỉ tra trong dữ liệu có sẵn ở `assets/js/hoi-dap.js`, không gọi dịch vụ nào bên ngoài. Thêm câu mới bằng cách chép một mục trong `muc`, sửa `id`, `q` (câu hỏi), `k` (từ khoá viết thường, không dấu) và `a` (câu trả lời). Các chủ đề riêng tư nằm trong `rieng`, câu hỏi chứa những từ đó sẽ bị từ chối. Câu không khớp mục nào thì trang mời người xem nhắn Zalo.
 
 **Xem thử trên máy:** `python -m http.server 8123` rồi mở http://localhost:8123

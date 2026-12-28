@@ -272,8 +272,10 @@ html:not(.js) .hd{display:none}
 html:has(.hv[open]){overflow:hidden;scrollbar-gutter:stable}
 .hv-dau{position:relative;flex:none;display:flex;align-items:center;gap:14px;padding:14px 62px 14px 16px;border-bottom:1px solid var(--ke)}
 .hv-dau img{flex:none;width:60px;height:60px;border-radius:14px;background:#dfeafb}
+.hv .dong{top:50%;margin-top:-22px}
+.hv-dau h2:focus{outline:none}
 .hv-dau h2{font-size:1.1875rem;line-height:1.32;letter-spacing:-.01em}
-.hv-than{flex:1;min-height:0;padding:18px 20px 22px;overflow-y:auto;overscroll-behavior:contain}
+.hv-than{flex:0 1 auto;min-height:0;padding:18px 20px 22px;overflow-y:auto;overscroll-behavior:contain}
 .hv-nhan{color:var(--xanh-dam);font:600 1rem/1.4 var(--td)}
 .hv-so{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 12px}
 .hv-so div{display:flex;flex-direction:column-reverse;justify-content:flex-end}
@@ -393,7 +395,7 @@ html:not(.js) .bong{display:none}
   .hv-dau{padding:18px 68px 18px 24px}
   .hv-dau img{width:72px;height:72px}
   .hv-dau h2{font-size:1.375rem}
-  .hv .dong{top:20px;right:16px}
+  .hv .dong{right:16px}
   .hv-than{padding:22px 28px 26px}
   .hv-so{grid-template-columns:repeat(5,1fr)}
   .hv-cuoi{padding:16px 28px}
