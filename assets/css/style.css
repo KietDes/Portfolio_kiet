@@ -19,6 +19,7 @@ body{margin:0;background:var(--nen);color:var(--chu);font:400 1.0625rem/1.65 var
 img,video{display:block;max-width:100%;height:auto}
 figure,h1,h2,h3,p,ul,ol,dl,dd{margin:0;padding:0}
 ul,ol{list-style:none}
+p,li,dd{text-wrap:pretty}
 a{color:inherit}
 button,input,textarea{font:inherit;color:inherit}
 [hidden]{display:none!important}
@@ -205,9 +206,9 @@ html:not(.js) .so-sanh :is(input,i){display:none}
 .ngoai-gio ul+p{margin-top:16px}
 
 /* Kinh nghiệm */
-.kn{border-top:1px solid var(--ke)}
+#triet-ly{border-top:1px solid var(--ke)}
 .kn-mo{display:grid;gap:30px}
-.kn-mo img{width:100%;aspect-ratio:5/4;object-fit:cover;object-position:50% 12%;border-radius:24px}
+.kn-mo img{width:100%;aspect-ratio:5/4;object-fit:cover;object-position:50% 20%;border-radius:24px}
 .moc-nghe{display:grid;gap:26px;margin-top:40px}
 .moc-nghe .tg{color:var(--xanh);font:500 .9688rem/1.5 var(--td)}
 .moc-nghe h3{margin-top:2px}
@@ -366,15 +367,15 @@ html:not(.js) .bong{display:none}
   .nav a:hover{color:var(--xanh)}
   .nav .nut{display:none}
   .hero{display:grid;align-items:center;min-height:min(calc(100svh - var(--cao-dau)),860px);padding-bottom:0;border-radius:0 0 44px 44px;background:linear-gradient(105deg,#003b8e 0,#1352b8 62%)}
-  .hero-img{position:absolute;inset:0 0 0 auto;width:50%;height:auto;margin:0;-webkit-mask-image:none;mask-image:none;clip-path:polygon(20% 0,100% 0,100% 100%,0 100%)}
-  .hero-img::before{clip-path:polygon(0 0,29% 0,9% 100%,0 100%)}
+  .hero-img{position:absolute;inset:0 0 0 auto;width:50%;height:auto;margin:0;-webkit-mask-image:none;mask-image:none;clip-path:polygon(min(20%,192px) 0,100% 0,100% 100%,0 100%)}
+  .hero-img::before{clip-path:polygon(0 0,min(29%,278px) 0,min(9%,86px) 100%,0 100%)}
   .hero-img::after{clip-path:polygon(100% 8%,100% 34%,46% 100%,26% 100%)}
-  .hero-img img{left:56%;top:auto;bottom:0;height:min(92%,800px)}
+  .hero-img img{left:min(53%,320px);top:auto;bottom:0;height:min(92%,800px,60vw)}
   .hero-text{margin-top:0;padding-block:64px}
   .hero h1 br{display:inline}
   .hero h1{font-size:clamp(4rem,7vw,6.25rem)}
-  .tuyen-ngon{margin-top:20px;max-width:20em;font-size:1.375rem}
-  .vai{margin-top:16px;max-width:27em}
+  .tuyen-ngon{margin-top:20px;max-width:min(20em,50vw - 74px);font-size:1.375rem}
+  .vai{margin-top:16px;max-width:min(27em,50vw - 74px)}
   .nut-hang{margin-top:34px}
   .con-so dd{font-size:3rem}
   .con-so{margin-top:40px}
@@ -398,6 +399,7 @@ html:not(.js) .bong{display:none}
   .dai img{width:100%;height:auto}
   .tl{grid-template-columns:1fr 1.25fr;gap:72px;align-items:center}
   .tl>img{aspect-ratio:4/5}
+  .kn-mo img{aspect-ratio:4/3}
   .kn-mo{grid-template-columns:1.25fr 1fr;gap:72px;align-items:center}
   .moc-nghe{margin-top:64px;gap:34px}
   .moc-nghe li{grid-template-columns:14rem 1fr;gap:32px}
@@ -425,6 +427,15 @@ html:not(.js) .bong{display:none}
   .viec h3{font-size:1.125rem}
   .viec .moi{display:grid;grid-column:span 2;grid-template-columns:1fr;align-content:center}
   .viec .moi .the-chu{padding:28px 32px}
+}
+
+@media (min-width:1300px){
+  .chan-duoi{padding-right:0}
+}
+
+/* Màn hình rất rộng: giữ nguyên độ chéo của mảng vàng, không kéo bẹt theo bề ngang */
+@media (min-width:1920px){
+  .hero-img::after{clip-path:polygon(250px 100%,442px 100%,1226px 0,1022px 0)}
 }
 
 /* Điện thoại xoay ngang */
