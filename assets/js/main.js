@@ -159,6 +159,15 @@
     });
   }
 
+  /* Hộp chi tiết của sáu việc */
+  $$('.mo-viec').forEach(b => b.addEventListener('click', () => {
+    const d = document.getElementById(b.getAttribute('aria-controls'));
+    if (d && d.showModal) { d.showModal(); $('.hv-than', d).scrollTop = 0; }
+  }));
+  $$('.hv').forEach(d => d.addEventListener('click', e => {
+    if (e.target === d || e.target.closest('.dong,a[href^="#"]')) d.close();
+  }));
+
   /* Hai bong bóng chat */
   const boxes = [[$('.b-lienhe'), $('#hop-lienhe')], [$('.b-gopy'), $('#hop-gopy')]];
   function closeBoxes(focusBack) {

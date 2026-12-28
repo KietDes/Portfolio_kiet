@@ -19,6 +19,10 @@ Trang giới thiệu cá nhân, HTML/CSS/JS thuần, không cần cài đặt ha
 
 **Thêm logo đối tác:** đặt ảnh 288x200 vào `assets/img/doi-tac/`, rồi thêm một dòng `<li>` trong `<ul class="dt-dai">`. Logo nào đứng trước thì hiện trước. Dải logo tự lướt sang nhóm kế tiếp sau mỗi 5 giây.
 
+**Thêm sự kiện mới vào phần Dự án:** chép một khối `<article class="da">` trong `index.html`, dán ngay trước khối `<article class="da-toi">` (ô "Sự kiện sắp tới"), đổi các tên `data-i` và thêm đúng các tên đó vào `assets/js/en.js`. Hình tự đổi bên trái, phải.
+
+**Hộp chi tiết của sáu việc:** mỗi việc là một khối `<dialog class="hv" id="viec-1">` ở gần cuối `index.html`. Thêm một việc đã làm bằng cách chép một dòng `<li>` trong `<ul class="hv-ds">`.
+
 **Phần Hỏi nhanh:** chỉ tra trong dữ liệu có sẵn ở `assets/js/hoi-dap.js`, không gọi dịch vụ nào bên ngoài. Thêm câu mới bằng cách chép một mục trong `muc`, sửa `id`, `q` (câu hỏi), `k` (từ khoá viết thường, không dấu) và `a` (câu trả lời). Các chủ đề riêng tư nằm trong `rieng`, câu hỏi chứa những từ đó sẽ bị từ chối. Câu không khớp mục nào thì trang mời người xem nhắn Zalo.
 
 **Xem thử trên máy:** `python -m http.server 8123` rồi mở http://localhost:8123
