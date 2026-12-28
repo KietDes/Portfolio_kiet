@@ -117,6 +117,7 @@ window.EN = {
   v4h: 'Five websites built for Lac Hong University',
   v4et: 'T&A Lab club',
   v4ed: 'Presents the team, events and projects of the Technology and Application club, with sign-up on the page.',
+  v4ex: 'Open the website',
   v6h: 'What you can learn',
   nextT: 'Coming up',
   nextD: 'More large events are ahead. Photos and my part in them will be added here.',
