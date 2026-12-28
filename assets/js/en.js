@@ -90,7 +90,7 @@ window.EN = {
   e2t: 'Media, Faculty of Information Technology, Lac Hong University',
   e2: 'Built admissions content and produced video and photos for faculty campaigns.',
   e3t: 'Media manager, The Manacos Company',
-  e3: 'Planning, content rollout, coordinating filming, editing and design.',
+  e3: 'Alongside my work at Lac Hong: planning, content rollout, coordinating filming, editing and design.',
   eduTitle: 'Education and certificates',
   c1: 'Engineer in Information Technology, Lac Hong University', c2: 'Time management, PACE', c3: 'Digital communications, ENS Go Digital', c4: 'Teaching skills certificate',
   kitTitle: 'Works fluently with', k1: 'Video and photo cameras, gimbal, drone, lights', k4: 'AI for workflows, tools, web and marketing',
