@@ -102,52 +102,50 @@
   /* Hỏi nhanh: tra trong dữ liệu có sẵn ở hoi-dap.js, không gửi câu hỏi đi đâu */
   const KB = window.HOI_DAP, hdQ = $('#hd-q'), hdBox = $('.hd-tl'), hdGoi = $('.hd-goi');
   const lg = () => (en ? 'en' : 'vi');
-  const chuan = q => ' ' + q.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/[^a-z0-9]+/g, ' ').trim() + ' ';
-  const bo = (n, ds) => (ds || []).reduce((m, x) => m.split(' ' + x + ' ').join('  '), n);
-  const co = (n, k) => n.includes(' ' + k + ' ');
-  function tra(q) {
-    const n = chuan(q);
-    if (n.trim().length < 2) return null;
-    const r = bo(n, KB.rieng.bo);
-    if (KB.rieng.k.some(k => co(r, k))) return { rieng: true };
-    let best = null, top = 0;
-    KB.muc.forEach(m => {
-      const s = bo(n, m.x);
-      const d = m.k.reduce((t, k) => t + (co(s, k) ? k.split(' ').length : 0), 0) * (m.w || 1);
-      if (d > top) { top = d; best = m; }
-    });
-    return best ? { m: best } : { khong: true };
-  }
   let hdNow = null;
   function hdVe() {
     if (!hdNow || !KB) return;
     const L = lg(), r = hdNow.r;
     $('.hd-hoi').textContent = KB.nhan[L] + ' ' + (hdNow.goi ? r.m.q[L] : hdNow.q);
-    $('.hd-dap').textContent = r.rieng ? KB.rieng[L] : r.khong ? KB.khong[L] : r.m.a[L];
-    const xem = $('.hd-xem'), to = r.m && r.m.to;
+    const [d1, d2] = $$('.hd-dap');
+    d1.textContent = r.rieng ? KB.rieng[L] : r.khong ? KB.khong[L] : r.m.a[L];
+    d2.hidden = !r.m2;
+    d2.textContent = r.m2 ? r.m2.a[L] : '';
+    const gan = r.gan || [];
+    $('.hd-gan').hidden = !gan.length;
+    $('.hd-gan p').textContent = KB.gan[L];
+    $('.hd-gan ul').replaceChildren(...gan.map(hdNut));
+    const xem = $('.hd-xem'), to = r.m && (r.m.to || (r.m2 && r.m2.to));
     xem.hidden = !to;
     if (to) { xem.href = to; xem.textContent = KB.xem[L]; }
-    const lh = !!(r.rieng || r.khong || (r.m && r.m.z));
+    const lh = !!(r.rieng || r.khong || (r.m && r.m.z) || (r.m2 && r.m2.z));
     $('.hd-zalo').hidden = $('.hd-tel').hidden = !lh;
-    $('.hd-lh').hidden = !lh || $('.hd-dap').textContent.includes('0971');
+    $('.hd-lh').hidden = !lh || (d1.textContent + d2.textContent).includes('0971');
     hdBox.hidden = false;
   }
+  // Đưa câu trả lời vào tầm mắt nếu còn khuất dưới màn hình
+  function hdHien() {
+    hdVe();
+    const b = hdBox.getBoundingClientRect(), dau = $('.top').offsetHeight + 12;
+    if (b.bottom > innerHeight - 12) scrollBy({ top: Math.min(b.bottom - innerHeight + 90, b.top - dau) });
+  }
+  function hdNut(m) {
+    const li = document.createElement('li'), b = document.createElement('button');
+    b.type = 'button'; b.textContent = m.q[lg()];
+    b.addEventListener('click', () => { hdQ.value = m.q[lg()]; hdNow = { goi: true, r: { m } }; hdHien(); });
+    li.append(b);
+    return li;
+  }
   function hdChip() {
-    if (!KB) return;
-    hdGoi.replaceChildren(...KB.goi.map(id => {
-      const m = KB.muc.find(x => x.id === id), li = document.createElement('li'), b = document.createElement('button');
-      b.type = 'button'; b.textContent = m.q[lg()];
-      b.addEventListener('click', () => { hdQ.value = m.q[lg()]; hdNow = { goi: true, r: { m } }; hdVe(); });
-      li.append(b);
-      return li;
-    }));
+    if (KB) hdGoi.replaceChildren(...KB.goi.map(id => hdNut(KB.muc.find(x => x.id === id))));
   }
   $('.hd-o').addEventListener('submit', e => {
     e.preventDefault();
-    const r = KB && tra(hdQ.value);
+    const r = KB && KB.tra(hdQ.value);
     if (!r) { hdQ.focus(); return; }
     hdNow = { q: hdQ.value.trim().slice(0, 140), r };
-    hdVe();
+    if (matchMedia('(hover: none)').matches) hdQ.blur();
+    hdHien();
   });
   hdChip();
 
