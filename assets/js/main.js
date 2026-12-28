@@ -127,7 +127,9 @@
     const xem = $('.hd-xem'), to = r.m && r.m.to;
     xem.hidden = !to;
     if (to) { xem.href = to; xem.textContent = KB.xem[L]; }
-    $('.hd-zalo').hidden = !(r.khong || (r.m && r.m.z));
+    const lh = !!(r.rieng || r.khong || (r.m && r.m.z));
+    $('.hd-zalo').hidden = $('.hd-tel').hidden = !lh;
+    $('.hd-lh').hidden = !lh || $('.hd-dap').textContent.includes('0971');
     hdBox.hidden = false;
   }
   function hdChip() {

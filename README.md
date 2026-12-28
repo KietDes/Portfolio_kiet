@@ -7,6 +7,7 @@ Trang giới thiệu cá nhân, HTML/CSS/JS thuần, không cần cài đặt ha
 | Chữ tiếng Việt, đường dẫn, sản phẩm, dự án | `index.html` |
 | Chữ tiếng Anh | `assets/js/en.js` (tên bên trái khớp với `data-i` trong `index.html`) |
 | Câu hỏi và câu trả lời của phần Hỏi nhanh | `assets/js/hoi-dap.js` |
+| Hình hiện ra khi dán link trang (1200x630) | `assets/img/chia-se.jpg` |
 | Màu sắc | các biến ở đầu `assets/css/style.css` |
 | Số Zalo, email nhận góp ý | `index.html`, `assets/js/main.js`, `assets/js/hoi-dap.js` |
 | Ảnh | `assets/img/` |
@@ -18,15 +19,13 @@ Trang giới thiệu cá nhân, HTML/CSS/JS thuần, không cần cài đặt ha
 
 **Thêm logo đối tác:** đặt ảnh 288x200 vào `assets/img/doi-tac/`, rồi thêm một dòng `<li>` trong `<ul class="dt-dai">`. Logo nào đứng trước thì hiện trước. Dải logo tự lướt sang nhóm kế tiếp sau mỗi 5 giây.
 
-**Thêm dự án vào danh sách bấm để mở:** chép một khối `<details name="da-them">` trong `index.html`, đổi các tên `data-i` (ví dụ `m10t`, `m10k`, `m10d`) và thêm đúng các tên đó vào `assets/js/en.js`.
-
 **Phần Hỏi nhanh:** chỉ tra trong dữ liệu có sẵn ở `assets/js/hoi-dap.js`, không gọi dịch vụ nào bên ngoài. Thêm câu mới bằng cách chép một mục trong `muc`, sửa `id`, `q` (câu hỏi), `k` (từ khoá viết thường, không dấu) và `a` (câu trả lời). Các chủ đề riêng tư nằm trong `rieng`, câu hỏi chứa những từ đó sẽ bị từ chối. Câu không khớp mục nào thì trang mời người xem nhắn Zalo.
 
 **Xem thử trên máy:** `python -m http.server 8123` rồi mở http://localhost:8123
 
 ## Nguồn hình
 
-- Bảy hình 3D ở phần "Bạn đang cần gì?" và ảnh màn hình công cụ: tự dựng cho trang này.
+- Các hình 3D ở phần "Bạn đang cần gì?" và ảnh màn hình công cụ: tự dựng cho trang này.
 - Năm ảnh ở phần sở thích lấy từ Unsplash (giấy phép Unsplash, dùng miễn phí): bóng đá `dHZAiGK0KYg`, chạy bộ `XiZ7pRvCzro`, cầu lông `UR_mNYmpwco`, câu cá `PPfMBZX_PaA`, leo núi `mMvUuslwDf0` (mã ảnh trên unsplash.com/photos/).
 - Logo đối tác thuộc về từng đơn vị, chỉ dùng để giới thiệu nơi đã làm việc cùng.
 
