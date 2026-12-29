@@ -154,6 +154,7 @@ window.EN = {
   e1: 'Run filming and editing equipment, produce content for the university, guide students in practice sessions.',
   e1st: 'Studio and equipment loan system, self-built 12/2026',
   e1s: 'Free slots, requests, approvals and return reminders by email in one place, for more than 80 types of equipment.',
+  e1sx: 'Open the system',
   e2t: 'Media, Faculty of Information Technology, Lac Hong University',
   e2: 'Built admissions content and produced video and photos for faculty campaigns.',
   e3t: 'Media manager, The Manacos Company',
