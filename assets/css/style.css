@@ -293,6 +293,8 @@ html:has(.hv[open]){overflow:hidden;scrollbar-gutter:stable}
 .hv-ds h3{font-size:1.0313rem;line-height:1.4}
 .hv-moc{display:block;margin-top:2px;color:var(--xanh);font:500 .9063rem/1.4 var(--td)}
 .hv-ds p{margin-top:4px;line-height:1.55}
+.moc-nghe .tu-xay{margin-top:14px;padding:14px 18px;border-radius:16px;background:#e6f1fd}
+.tu-xay b{display:block;margin-bottom:2px;color:var(--xanh-dam);font:600 1rem/1.45 var(--td)}
 .hv-xem{display:inline-flex;align-items:center;gap:6px;min-height:44px;color:var(--xanh);font:500 1rem/1.4 var(--td);text-decoration:none}
 .hv-xem svg{width:18px;height:18px}
 .hv-lk{display:flex;flex-wrap:wrap;gap:0 22px}
