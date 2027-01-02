@@ -100,13 +100,13 @@
   }
 
   /* Hỏi nhanh: tra trong dữ liệu có sẵn ở hoi-dap.js, không gửi câu hỏi đi đâu */
-  const KB = window.HOI_DAP, hdQ = $('#hd-q'), hdBox = $('.hd-tl'), hdGoi = $('.hd-goi');
+  const KB = window.HOI_DAP, hdQ = $('#hd-q'), hdBox = $('.hd-tl'), hdGoi = $('.hd-chinh');
   const lg = () => (en ? 'en' : 'vi');
   let hdNow = null;
   function hdVe() {
     if (!hdNow || !KB) return;
     const L = lg(), r = hdNow.r;
-    $('.hd-hoi').textContent = KB.nhan[L] + ' ' + (hdNow.goi ? r.m.q[L] : hdNow.q);
+    $('.hd-hoi').textContent = r.m && !r.m2 ? r.m.q[L] : hdNow.q;
     const [d1, d2] = $$('.hd-dap');
     d1.textContent = r.rieng ? KB.rieng[L] : r.khong ? KB.khong[L] : r.m.a[L];
     d2.hidden = !r.m2;
@@ -152,12 +152,12 @@
   /* Các khối hiện dần khi cuộn tới (bỏ qua nếu máy đặt giảm chuyển động) */
   if (!it && 'IntersectionObserver' in window) {
     const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('ra'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -6% 0px' });
-    $$('.con-so>div,.viec>li,.buoc>li,.da,.cc>li,.sp>li,.dieu>div,.cau,.moc-nghe>li,.hd-o').forEach(el => {
+    $$('.da,.ag>li,.cc>li,.sp>li').forEach(el => {
       if (el.getBoundingClientRect().top > innerHeight) { el.classList.add('cho'); io.observe(el); }
     });
   }
 
-  /* Hộp chi tiết của sáu việc */
+  /* Hộp chi tiết của dự án và dịch vụ */
   $$('.mo-viec').forEach(b => b.addEventListener('click', () => {
     const d = document.getElementById(b.getAttribute('aria-controls'));
     if (!d || !d.showModal) return;
