@@ -139,6 +139,11 @@ html:not(.js) .dt-nut{display:none}
 .doi img{aspect-ratio:auto;height:min(76vw,430px)}
 .dem-1{object-position:47% 50%}.dem-2{object-position:50% 20%}
 .da-hinh>img:only-child{aspect-ratio:5/4}
+.da-hinh.bon{grid-template-columns:.8fr 1.5fr .8fr}
+.bon img{aspect-ratio:4/5}
+.bon img:nth-child(3){aspect-ratio:3/2}
+.bon img:first-child{grid-column:1/-1;aspect-ratio:3/2}
+.bon img:not(:first-child){border-radius:12px}
 .da h3{font-size:1.375rem;line-height:1.32}
 .ba{margin-top:18px;display:grid;gap:15px}
 .ba dt{color:var(--mo);font-size:.9375rem;line-height:1.4}
@@ -188,7 +193,11 @@ html:not(.js) .so-sanh :is(input,i){display:none}
 .dai{display:flex;gap:10px;margin-top:26px;padding:0 var(--le) 6px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-left:var(--le);scrollbar-width:none}
 .dai::-webkit-scrollbar{display:none}
 .dai li{flex:none;scroll-snap-align:start}
-.dai img{width:auto;height:340px;max-width:none;border-radius:var(--bo)}
+.dai figure{margin:0}
+.dai img{width:auto;height:340px;max-width:none;aspect-ratio:4/5;object-fit:cover;border-radius:var(--bo)}
+.dai .ngang img{aspect-ratio:1/1}
+.dai .trai img{object-position:12% 50%}.dai .giua img{object-position:62% 50%}.dai .phai img{object-position:84% 50%}
+.dai figcaption{margin-top:10px;color:var(--mo);font-size:.9375rem;line-height:1.4}
 
 /* Triết lý */
 .tl{display:grid;gap:30px}
@@ -288,6 +297,7 @@ html:has(.hv[open]){overflow:hidden;scrollbar-gutter:stable}
 .hv-so dd{color:var(--xanh);font:600 1.625rem/1.2 var(--td);letter-spacing:-.03em}
 .hv-so dt{font-size:.9375rem;line-height:1.4}
 .hv-so+.nho{margin:10px 0 20px}
+.hv-ds+.hv-nhan{margin-top:26px}
 .hv-ds li{padding:14px 0;border-bottom:1px solid var(--ke)}
 .hv-ds li:last-child{padding-bottom:0;border-bottom:0}
 .hv-ds h3{font-size:1.0313rem;line-height:1.4}
@@ -388,8 +398,7 @@ html:not(.js) .bong{display:none}
   .con-so{grid-template-columns:repeat(3,1fr)}
   .dt-dai{--n:5;--g:12px}
   .cc{grid-template-columns:repeat(6,1fr)}
-  .cc>li{grid-column:span 2}
-  .cc>li:nth-child(-n+2){grid-column:span 3}
+  .cc>li{grid-column:span 3}
   .sp{grid-template-columns:repeat(4,minmax(0,1fr));gap:30px 16px}
   .dieu{grid-template-columns:1fr 1fr;gap:26px 32px}
   .hai-cot{grid-template-columns:1fr 1fr}
@@ -403,7 +412,7 @@ html:not(.js) .bong{display:none}
   .viec{grid-template-columns:1fr 1fr;gap:16px}
   .viec .the{grid-template-columns:128px minmax(0,1fr)}
   .viec .moi{grid-column:1/-1}
-  .hv{width:min(660px,calc(100% - 48px));max-height:min(86vh,860px);margin:auto;border-radius:24px}
+  .hv{width:min(660px,calc(100% - 48px));max-height:min(86vh,1000px);margin:auto;border-radius:24px}
   .hv-dau{padding:18px 68px 18px 24px}
   .hv-dau img{width:72px;height:72px}
   .hv-dau h2{font-size:1.375rem}
@@ -454,11 +463,14 @@ html:not(.js) .bong{display:none}
   .da:nth-child(even){grid-template-columns:1fr 1.12fr}
   .da h3{font-size:1.75rem}
   .cc{gap:22px;margin-top:44px}
+  .cc>li{grid-column:span 2}
   .hen{display:flex;align-items:center;gap:24px;margin-top:40px}
   .sp{gap:36px 20px;margin-top:44px}
-  .dai{max-width:var(--rong);margin-inline:auto;padding-inline:var(--le);overflow:visible;gap:14px}
-  .dai li{flex:.8 1 0}
+  .dai{max-width:var(--rong);margin-inline:auto;padding-inline:var(--le);overflow:visible;flex-wrap:wrap;gap:30px 14px}
+  .dai li{flex:.8 1 calc((100% - 30px)*.258)}
+  .dai .ngang{flex:1.5 1 calc((100% - 30px)*.483)}
   .dai img{width:100%;height:auto}
+  .dai .ngang img{aspect-ratio:3/2}
   .tl{grid-template-columns:1fr 1.25fr;gap:72px;align-items:center}
   .tl>img{aspect-ratio:4/5}
   .kn-mo img{aspect-ratio:4/3}
